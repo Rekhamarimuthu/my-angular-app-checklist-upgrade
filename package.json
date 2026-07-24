@@ -10,9 +10,9 @@
     "a11y": "node scripts/a11y-check.js",
     "a11y:pa11y": "node scripts/pa11y-check.js",
     "a11y:axe": "node scripts/axe-check.js",
-    "ada:full": "node scripts/ada-full-scan.js",
-    "ada:pr": "node scripts/ada-pr-scan.js",
-    "ada:pr:all": "node scripts/ada-pr-scan.js --all"
+    "ada:pr":     "node scripts/ada-pr-scan.js",
+"ada:pr:all": "node scripts/ada-pr-scan.js --all",
+"ada:full":   "node scripts/ada-full-scan.js"
   },
   "private": true,
   "dependencies": {
@@ -43,6 +43,8 @@
     "pa11y": "^9.1.1",
     "puppeteer": "^25.3.0",
     "typescript": "~5.4.2",
-    "wait-on": "^9.1.0"
+    "wait-on": "^9.1.0",
+    "axe-core": "^4.9.0"
+
   }
 }
