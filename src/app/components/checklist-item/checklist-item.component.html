@@ -1,7 +1,7 @@
 <div class="checklist-item" [class.checked]="item().checked" [class]="'item-' + item().severity">
   <label class="item-label">
     <input type="checkbox" [checked]="item().checked" (change)="onToggle()" />
-    <span class="item-title">{{ item().title }}</span>
+    <span class="item-title" aria-lable="">{{ item().title }}</span>
     <span class="severity-badge" [class]="item().severity">{{ item().severity }}</span>
   </label>
 
