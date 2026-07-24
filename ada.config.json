@@ -1,0 +1,19 @@
+{
+  "baseUrl": "http://localhost:4200",
+  "standard": "WCAG2AA",
+  "routes": ["/"],
+  "scan": {
+    "html": true,
+    "css": true,
+    "typescript": true
+  },
+  "thresholds": {
+    "blockOnImpact": ["critical", "serious"],
+    "warnOnImpact": ["moderate", "minor"]
+  },
+  "ignore": {
+    "rules": [],
+    "selectors": []
+  },
+  "reportDir": "accessibility-reports"
+}
