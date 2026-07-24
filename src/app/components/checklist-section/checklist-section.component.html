@@ -1,0 +1,25 @@
+<div class="section-card" [class.section-complete]="allDone()">
+  <div class="section-header">
+    <div class="section-title-row">
+      <span class="step-badge">Step {{ stepNumber() }}</span>
+      <span class="section-icon">{{ icon() }}</span>
+      <h2>{{ title() }}</h2>
+      @if (allDone()) {
+        <span class="done-badge">✅ Complete</span>
+      }
+    </div>
+    <span class="progress-pill" [class.pill-done]="allDone()">
+      {{ doneCount() }} / {{ totalCount() }}
+    </span>
+  </div>
+
+  @if (items().length === 0) {
+    <p class="empty-msg">No tasks for this version range.</p>
+  } @else {
+    <div class="section-body">
+      @for (item of items(); track item.id) {
+        <app-checklist-item [item]="item" (toggle)="toggle($event)" />
+      }
+    </div>
+  }
+</div>

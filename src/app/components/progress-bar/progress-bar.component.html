@@ -1,0 +1,15 @@
+<div class="progress-wrapper">
+  <div class="progress-stats">
+    <span class="stat-done">✅ {{ done() }} / {{ total() }} tasks done</span>
+    @if (critical() > 0) {
+      <span class="stat-critical">🔴 {{ critical() }} critical remaining</span>
+    } @else {
+      <span class="stat-all-clear">🎉 All critical tasks done!</span>
+    }
+    <span class="stat-pct">{{ progress() }}%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" [style.width.%]="progress()"
+         [class.complete]="progress() === 100"></div>
+  </div>
+</div>

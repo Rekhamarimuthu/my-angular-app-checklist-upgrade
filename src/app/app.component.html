@@ -1,0 +1,79 @@
+<div class="app-wrapper">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-icon">⬆</span>
+        <div>
+          <h1>Angular Upgrade Checklist</h1>
+          <p>Step-by-step guide with fixes for every issue</p>
+        </div>
+      </div>
+      <div class="header-badge">
+        Angular {{ from() }} → {{ to() }}
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <div class="tab-bar">
+    <div class="tab-bar-inner">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'checklist'"
+        (click)="activeTab.set('checklist')"
+      >📋 Upgrade Checklist</button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'analyzer'"
+        (click)="activeTab.set('analyzer')"
+      >🔬 Code Analyzer</button>
+    </div>
+  </div>
+
+  <main class="app-main">
+    <!-- Checklist Tab -->
+    <ng-container *ngIf="activeTab() === 'checklist'">
+      <app-version-filter />
+      <app-progress-bar />
+
+      <app-checklist-section
+        [stepNumber]="1"
+        title="Environment Check"
+        icon="🔍"
+        [items]="categories().env"
+      />
+      <app-checklist-section
+        [stepNumber]="2"
+        title="Upgrade Commands"
+        icon="⚡"
+        [items]="categories().commands"
+      />
+      <app-checklist-section
+        [stepNumber]="3"
+        title="Breaking Changes & Deprecations"
+        icon="🔴"
+        [items]="categories().breaking"
+      />
+      <app-checklist-section
+        [stepNumber]="4"
+        title="Modernization (New Features)"
+        icon="✨"
+        [items]="categories().modernization"
+      />
+      <app-checklist-section
+        [stepNumber]="5"
+        title="Testing & Build Verification"
+        icon="🧪"
+        [items]="categories().testing"
+      />
+    </ng-container>
+
+    <!-- Code Analyzer Tab -->
+    <app-code-analyzer *ngIf="activeTab() === 'analyzer'" />
+  </main>
+
+  <footer class="app-footer">
+    <p>Reference: <a href="https://update.angular.io" target="_blank">update.angular.io</a> · <a href="https://angular.dev/reference/releases" target="_blank">Angular Release Notes</a></p>
+  </footer>
+</div>

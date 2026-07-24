@@ -1,0 +1,30 @@
+<div class="filter-bar">
+  <div class="filter-controls">
+    <div class="filter-group">
+      <label>From Version</label>
+      <select [(ngModel)]="fromVersion" [ngModel]="fromVersion()" (ngModelChange)="fromVersion.set($event)">
+        @for (v of versions; track v) {
+          <option [value]="v">Angular {{ v }}</option>
+        }
+      </select>
+    </div>
+
+    <span class="arrow">→</span>
+
+    <div class="filter-group">
+      <label>To Version</label>
+      <select [ngModel]="toVersion()" (ngModelChange)="toVersion.set($event)">
+        @for (v of versions; track v) {
+          <option [value]="v">Angular {{ v }}</option>
+        }
+      </select>
+    </div>
+
+    <button class="btn-primary" (click)="apply()">Show Checklist</button>
+    <button class="btn-reset" (click)="reset()">Reset All</button>
+  </div>
+
+  @if (error()) {
+    <p class="filter-error">⚠ {{ error() }}</p>
+  }
+</div>

@@ -1,0 +1,35 @@
+<div class="modal-backdrop" (click)="close.emit()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title-row">
+        <span class="severity-badge" [class]="item().severity">{{ item().severity }}</span>
+        <h3>{{ item().title }}</h3>
+      </div>
+      <button class="modal-close" (click)="close.emit()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-section">
+        <label>📋 Description</label>
+        <p>{{ item().description }}</p>
+      </div>
+
+      <div class="modal-section">
+        <label>🔧 Fix / Command</label>
+        <div class="code-block">
+          <pre>{{ item().fix }}</pre>
+          <button class="btn-copy" (click)="copyFix()">
+            {{ copied ? '✅ Copied!' : '📋 Copy' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <label>📖 Reference</label>
+        <a [href]="item().docs" target="_blank" rel="noopener">
+          {{ item().docs }} ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

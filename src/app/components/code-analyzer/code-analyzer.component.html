@@ -1,0 +1,114 @@
+<div class="analyzer-card">
+  <div class="analyzer-header">
+    <span class="section-icon">🔬</span>
+    <h2>Code Analyzer</h2>
+    <p class="analyzer-sub">Paste your Angular code — findings are scoped to your upgrade path</p>
+  </div>
+
+  <div class="analyzer-body">
+
+    <!-- Version range picker -->
+    <div class="analyzer-version-bar">
+      <div class="filter-group">
+        <label>From version</label>
+        <select [ngModel]="fromVersion()" (ngModelChange)="fromVersion.set(+$event)">
+          <option *ngFor="let v of versions" [value]="v">Angular {{ v }}</option>
+        </select>
+      </div>
+      <span class="arrow">→</span>
+      <div class="filter-group">
+        <label>To version</label>
+        <select [ngModel]="toVersion()" (ngModelChange)="toVersion.set(+$event)">
+          <option *ngFor="let v of versions" [value]="v">Angular {{ v }}</option>
+        </select>
+      </div>
+      <button class="btn-primary" style="align-self:flex-end" (click)="applyVersions()">Apply</button>
+      <div class="version-scope-badge">
+        Analyzing: Angular {{ fromVersion() }} → {{ toVersion() }}
+      </div>
+    </div>
+    <p class="filter-error" *ngIf="versionError()">{{ versionError() }}</p>
+
+    <!-- Code textarea -->
+    <textarea
+      class="code-input"
+      placeholder="Paste your Angular component, service, module, or template code here…"
+      [ngModel]="code()"
+      (ngModelChange)="code.set($event)"
+      rows="13"
+      spellcheck="false"
+    ></textarea>
+
+    <div class="analyzer-actions">
+      <button class="btn-primary" (click)="scan()" [disabled]="!code().trim()">
+        🔍 Analyze Code
+      </button>
+      <button class="btn-reset" (click)="clear()" *ngIf="scanned()">
+        ✕ Clear
+      </button>
+    </div>
+
+    <!-- Summary -->
+    <div class="scan-summary" *ngIf="scanned()">
+      <ng-container *ngIf="findings().length === 0">
+        <span class="badge-clean">✅ No issues found for Angular {{ fromVersion() }} → {{ toVersion() }} upgrade!</span>
+      </ng-container>
+      <ng-container *ngIf="findings().length > 0">
+        <span class="summary-label">
+          {{ findings().length }} issue{{ findings().length !== 1 ? 's' : '' }} found
+          (Angular {{ fromVersion() }} → {{ toVersion() }}):
+        </span>
+        <span class="sev-badge critical" *ngIf="counts().critical">🔴 {{ counts().critical }} Critical</span>
+        <span class="sev-badge warning"  *ngIf="counts().warning">🟠 {{ counts().warning }} Warning</span>
+        <span class="sev-badge info"     *ngIf="counts().info">🔵 {{ counts().info }} Info</span>
+      </ng-container>
+    </div>
+
+    <!-- Findings grouped by version label -->
+    <div class="findings-list" *ngIf="findings().length > 0">
+      <div class="finding-version-group" *ngFor="let vg of versionGroups">
+
+        <div class="version-group-header">
+          <span
+            class="version-group-badge"
+            [class.badge-legacy]="vg.label.includes('pattern')"
+            [class.badge-breaking]="vg.label.includes('breaking')"
+          >{{ vg.label }}</span>
+          <span class="version-group-count">{{ vg.items.length }} issue{{ vg.items.length !== 1 ? 's' : '' }}</span>
+        </div>
+
+        <div
+          class="finding-row"
+          [class.finding-critical]="item.severity === 'critical'"
+          [class.finding-warning]="item.severity === 'warning'"
+          [class.finding-info]="item.severity === 'info'"
+          [class.expanded]="expandedIndex() === item.index"
+          *ngFor="let item of vg.items"
+          (click)="toggle(item.index)"
+        >
+          <div class="finding-summary">
+            <span class="sev-dot">{{ severityIcon(item.severity) }}</span>
+            <span class="finding-line">L{{ item.line }}</span>
+            <span class="finding-title">{{ item.title }}</span>
+            <span class="finding-match">{{ item.match }}</span>
+            <span class="finding-chevron">{{ expandedIndex() === item.index ? '▲' : '▼' }}</span>
+          </div>
+
+          <div class="finding-detail" *ngIf="expandedIndex() === item.index">
+            <div class="detail-section">
+              <label>Matched code</label>
+              <div class="code-block"><pre>{{ item.match }}</pre></div>
+            </div>
+            <div class="detail-section">
+              <label>Suggested fix</label>
+              <p class="fix-text">{{ item.fix }}</p>
+              <button class="btn-copy-fix" (click)="copyFix(item.fix, $event)">📋 Copy fix</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
